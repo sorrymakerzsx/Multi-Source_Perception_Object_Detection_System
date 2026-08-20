@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <!-- ROS2 包身份：ament/colcon 根据该文件发现包并解析依赖。 -->
+  <name>ros_rknn</name>
+  <version>0.1.0</version>
+  <description>RK3588 camera(V4L2) + IMU(sh3001) + YOLO(rknn) + DRM display pipeline over ROS2.</description>
+  <maintainer email="dev@example.com">ros_rknn</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- 构建工具依赖：ament_cmake 组织 CMake；rosidl 根据 msg 生成语言接口。 -->
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>rosidl_default_generators</buildtool_depend>
+
+  <!-- 编译和运行都需要的 ROS2 C++ 与标准消息依赖。 -->
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+
+  <!-- 运行时加载自定义消息的类型支持。 -->
+  <exec_depend>rosidl_default_runtime</exec_depend>
+
+  <!-- 声明本包定义 ROS interface，供 rosidl/ament 索引识别。 -->
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <!-- 告诉 colcon 本包使用 ament_cmake 构建类型。 -->
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
